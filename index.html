@@ -73,6 +73,13 @@
   footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
   footer a{color:var(--accent2)}
   .pill{display:inline-block;font-size:.75rem;border:1px solid var(--border);border-radius:99px;padding:2px 10px;color:var(--muted);margin:2px}
+  .lang-btn{border-color:var(--accent2)!important;color:var(--accent2)!important;font-weight:700}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+  .form-grid label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .consent{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:0 10px 10px 0;padding:14px;font-size:.9rem;margin:12px 0}
+  .mm-flag{font-size:1.3rem;vertical-align:middle}
+  .src{font-size:.8rem;color:var(--muted)}
+  .src a{color:var(--accent2)}
   @media(max-width:640px){.heat{grid-template-columns:repeat(2,1fr)}.likert label{min-width:60px;font-size:.7rem}}
 </style>
 </head>
@@ -84,10 +91,13 @@
   </header>
 
   <nav>
-    <button data-tab="about" class="active">About SCARF</button>
-    <button data-tab="assess">Self-Assessment</button>
-    <button data-tab="results" id="resultsTab" disabled>Results</button>
-    <button data-tab="scenario">Scenario Diagnostic</button>
+    <button data-tab="about" class="active" data-i18n="navAbout">About SCARF</button>
+    <button data-tab="assess" data-i18n="navAssess">Self-Assessment</button>
+    <button data-tab="results" id="resultsTab" disabled data-i18n="navResults">Results</button>
+    <button data-tab="scenario" data-i18n="navScenario">Scenario Diagnostic</button>
+    <button data-tab="myanmar" data-i18n="navMyanmar">🇲🇲 Myanmar Context</button>
+    <button data-tab="research" data-i18n="navResearch">Research Mode</button>
+    <button id="langBtn" class="lang-btn" onclick="toggleLang()">မြန်မာ</button>
   </nav>
 
   <!-- ABOUT -->
@@ -112,13 +122,13 @@
   <!-- ASSESSMENT -->
   <section class="panel" id="assess">
     <div class="card">
-      <h2>Leadership Environment Self-Assessment</h2>
-      <p class="muted">Rate how true each statement is of the environment you create for your team. 25 statements, ~5 minutes. Answer honestly — this is for your own insight.</p>
+      <h2 id="assessTitle">Leadership Environment Self-Assessment</h2>
+      <p class="muted" id="assessIntro">Rate how true each statement is of the environment you create for your team. 25 statements, ~5 minutes. Answer honestly — this is for your own insight.</p>
       <div class="progress"><div id="progBar"></div></div>
       <div id="questions"></div>
       <div class="actions">
         <button class="btn" id="seeResults" disabled onclick="showResults()">See My SCARF Profile</button>
-        <button class="btn secondary" onclick="resetAssessment()">Reset</button>
+        <button class="btn secondary" id="resetBtn" onclick="resetAssessment()">Reset</button>
       </div>
     </div>
   </section>
@@ -150,14 +160,80 @@
       <h3>Scenario</h3>
       <select id="scenarioSelect" onchange="renderScenario()">
         <option value="">— Choose a scenario —</option>
-        <option value="ai">Introducing AI tools to the team</option>
-        <option value="reorg">Reorganization / restructuring</option>
-        <option value="leader">New leadership taking over</option>
-        <option value="hybrid">Return-to-office / hybrid policy change</option>
-        <option value="perf">New performance management system</option>
-        <option value="layoff">Downsizing announcements</option>
+        <optgroup label="General">
+          <option value="ai">Introducing AI tools to the team</option>
+          <option value="reorg">Reorganization / restructuring</option>
+          <option value="leader">New leadership taking over</option>
+          <option value="hybrid">Return-to-office / hybrid policy change</option>
+          <option value="perf">New performance management system</option>
+          <option value="layoff">Downsizing announcements</option>
+        </optgroup>
+        <optgroup label="🇲🇲 Myanmar context">
+          <option value="mmBrain">Myanmar: Brain drain &amp; conscription-driven exodus</option>
+          <option value="mmConn">Myanmar: Internet &amp; power disruptions</option>
+          <option value="mmEcon">Myanmar: Economic instability (inflation, kyat, banking)</option>
+        </optgroup>
       </select>
       <div id="scenarioOut" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- MYANMAR CONTEXT -->
+  <section class="panel" id="myanmar">
+    <div class="card">
+      <h2><span class="mm-flag">🇲🇲</span> SCARF in the Myanmar Context</h2>
+      <p class="muted">Myanmar's leaders operate under conditions where baseline threat states are already elevated — political instability, conscription-driven emigration, connectivity blackouts, and high inflation mean teams arrive at work with their threat circuitry partly activated. This makes SCARF-aware leadership more consequential in Myanmar than in stable environments: the same leadership behavior produces larger swings in threat and reward response.</p>
+      <h3>Current pressures shaping the workplace (2024–2026)</h3>
+      <div class="domain-grid">
+        <div class="domain-tile"><b>🧳 Brain drain &amp; conscription</b><small>Since the February 2024 conscription law, hundreds of thousands have left. Over half of educated youth report intent to migrate. Remaining teams absorb the workload — and the grief.</small></div>
+        <div class="domain-tile"><b>📵 Connectivity &amp; power</b><small>Internet shutdowns and electricity outages disrupt work unpredictably across regions, severing teams mid-task and isolating colleagues.</small></div>
+        <div class="domain-tile"><b>💸 Economic instability</b><small>Inflation around 20–30%, kyat volatility, and banking/forex restrictions erode real income and make pay unpredictable.</small></div>
+        <div class="domain-tile"><b>🌏 Dispersed teams</b><small>Teams now span Yangon, border towns, Thailand, Singapore, and beyond — diaspora colleagues working across time zones, legal statuses, and risk levels.</small></div>
+      </div>
+      <h3>Cultural calibration: reading SCARF through Myanmar culture</h3>
+      <div class="tip"><b>အားနာမှု (anade)</b> — the deep reluctance to impose on or inconvenience others means silence often signals threat, not agreement. Voice and fairness mechanisms must allow anonymous or indirect input, or you will hear nothing until people resign.</div>
+      <div class="tip"><b>Face and hierarchy</b> — public correction is a severe status threat in Myanmar's high power-distance culture. Feedback must be private and indirect; a leader's casual public remark can register as humiliation.</div>
+      <div class="tip"><b>Deference vs. autonomy</b> — offers of autonomy may be politely declined out of respect for hierarchy. Offer choices repeatedly, model decision-making at lower levels, and reward (never punish) independent decisions.</div>
+      <div class="tip"><b>Collectivism</b> — relatedness is Myanmar's strongest reward lever. Team-based recognition often outperforms individual recognition, which can even create discomfort by singling people out.</div>
+      <div class="tip"><b>Chronic crisis load</b> — when external threat is constant, leaders should over-invest in certainty (predictable routines, honest updates) and relatedness (the team as a safe haven). These are the two domains leaders can most reliably control when everything outside is unstable.</div>
+      <h3>Use the Myanmar scenarios</h3>
+      <p class="muted">Three Myanmar-specific change scenarios are available in the Scenario Diagnostic: brain drain &amp; conscription, internet &amp; power disruptions, and economic instability.</p>
+      <div class="actions">
+        <button class="btn" onclick="go('scenario')">Open Scenario Diagnostic →</button>
+        <button class="btn secondary" onclick="go('research')">Collect data for research →</button>
+      </div>
+      <p class="src" style="margin-top:14px">Context sources: World Bank Myanmar Economic Monitor (2025), ILO conscription-exodus estimates, Myanmar Internet Project / EngageMedia digital coup reports (2026), East Asia Forum &amp; Fulcrum analyses. See README for links.</p>
+    </div>
+  </section>
+
+  <!-- RESEARCH MODE -->
+  <section class="panel" id="research">
+    <div class="card">
+      <h2>🔬 Research Mode <span class="pill">for dissertation / survey use</span></h2>
+      <p class="muted">Collect anonymized SCARF profiles from participants. Each participant fills in demographics below, completes the self-assessment, then exports their record as a file to send to the researcher. No data is transmitted anywhere — everything stays on the participant's device until they choose to share the file.</p>
+      <div class="consent" id="consentBox">
+        <b>Participant information &amp; consent</b><br>
+        This assessment is part of academic research on neuroleadership (SCARF model) in the Myanmar context. Participation is voluntary and anonymous — no names, emails, or identifying information are collected. Your responses will be used only for research purposes in aggregated form. You may stop at any time. By exporting and sharing your results file, you consent to its use in this research.<br><br>
+        <span style="color:var(--muted)">ဤအကဲဖြတ်မှုသည် မြန်မာ့အခြေအနေတွင် SCARF မော်ဒယ်ဆိုင်ရာ ပညာရပ်သုတေသန၏ အစိတ်အပိုင်းဖြစ်သည်။ ပါဝင်မှုသည် မိမိဆန္ဒအလျောက်ဖြစ်ပြီး အမည်မသိစနစ်ဖြင့် ဆောင်ရွက်သည် — အမည်၊ အီးမေးလ် သို့မဟုတ် ကိုယ်ရေးအချက်အလက်များ မစုဆောင်းပါ။ ရလဒ်ဖိုင်ကို မျှဝေခြင်းဖြင့် သုတေသနတွင် အသုံးပြုရန် သဘောတူရာရောက်ပါသည်။</span>
+      </div>
+      <h3>Participant details</h3>
+      <div class="form-grid">
+        <div><label>Participant ID (auto)</label><input type="text" id="pid"></div>
+        <div><label>Sector</label><select id="pSector"><option value="">—</option><option>NGO / CSO / Development</option><option>Private business</option><option>Education</option><option>Healthcare</option><option>Government / Public</option><option>Tech / Startup</option><option>Freelance / Self-employed</option><option>Other</option></select></div>
+        <div><label>Role level</label><select id="pRole"><option value="">—</option><option>Team member</option><option>Team lead / Supervisor</option><option>Middle manager</option><option>Senior leader / Executive</option><option>Founder / Owner</option></select></div>
+        <div><label>Age range</label><select id="pAge"><option value="">—</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55+</option></select></div>
+        <div><label>Gender (optional)</label><select id="pGender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+        <div><label>Current location</label><select id="pLoc"><option value="">—</option><option>Yangon</option><option>Mandalay</option><option>Naypyidaw</option><option>Other Myanmar region/state</option><option>Thailand</option><option>Singapore</option><option>Other (outside Myanmar)</option></select></div>
+        <div><label>Years of work experience</label><select id="pExp"><option value="">—</option><option>0–2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>20+</option></select></div>
+      </div>
+      <p class="muted" id="researchStatus">Assessment status: not completed yet — the participant should now complete the Self-Assessment, then return here to export.</p>
+      <div class="actions">
+        <button class="btn secondary" onclick="go('assess')">Take the Assessment</button>
+        <button class="btn" id="expJson" disabled onclick="exportResearch('json')">Download record (JSON)</button>
+        <button class="btn" id="expCsv" disabled onclick="exportResearch('csv')">Download record (CSV)</button>
+        <button class="btn secondary" id="expCopy" disabled onclick="exportResearch('copy')">Copy CSV row</button>
+      </div>
+      <p class="src" style="margin-top:12px">Researcher note: every exported CSV includes the same header row, so files from multiple participants can be concatenated into one dataset (drop duplicate headers). Columns: participant ID, timestamp, language, demographics (6), all 25 item responses (1–5), and the five SCARF domain scores (0–100).</p>
     </div>
   </section>
 
@@ -210,6 +286,57 @@ const QUESTIONS = [
 ];
 
 const LIKERT = ["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+const LIKERT_MM = ["လုံးဝသဘောမတူပါ","သဘောမတူပါ","ကြားနေ","သဘောတူပါ","လုံးဝသဘောတူပါ"];
+const DOMAIN_MM = {Status:"အဆင့်အတန်း",Certainty:"သေချာမှု",Autonomy:"ကိုယ်ပိုင်ဆုံးဖြတ်ခွင့်",Relatedness:"ဆက်နွယ်မှု",Fairness:"တရားမျှတမှု"};
+const QUESTIONS_MM = [
+  "ကျွန်ုပ်သည် အဖွဲ့ဝင်များ၏ ပံ့ပိုးဆောင်ရွက်မှုများကို လူသိရှင်ကြား တိကျစွာ အသိအမှတ်ပြုပါသည်။",
+  "ကျွန်ုပ်သည် တုံ့ပြန်ချက်ကို သီးသန့်ပေးပြီး ဝေဖန်မှုအဖြစ်မဟုတ်ဘဲ တိုးတက်မှုအတွက်ဟု ပုံဖော်ပြောဆိုပါသည်။",
+  "လူတို့အား ကျွမ်းကျင်မှုပြသနိုင်ပြီး အားကိုးရသူဖြစ်လာစေရန် အခွင့်အလမ်းများ ဖန်တီးပေးပါသည်။",
+  "လူများကို နှိမ့်ချသလို ခံစားရစေနိုင်သည့် မတောင်းဆိုဘဲပေးသော အကြံဉာဏ်များကို ရှောင်ကြဉ်ပါသည်။",
+  "ကျွန်ုပ်၏အဖွဲ့ဝင်များသည် မိမိတို့၏အလုပ်ကို လုပ်ဖော်ကိုင်ဖက်များနှင့် နှိုင်းယှဉ်လျှင် တန်ဖိုးထားခံရသည်ဟု ခံစားရပါသည်။",
+  "ပန်းတိုင်များ၊ တာဝန်များနှင့် ဦးစားပေးမှုများအကြောင်း ရှင်းလင်းသော မျှော်လင့်ချက်များကို ပြောကြားပါသည်။",
+  "အပြောင်းအလဲကာလအတွင်း ကျွန်ုပ်သိသည့်အရာများကို မျှဝေပြီး မသိသည့်အရာများကိုလည်း ပွင့်လင်းစွာ ဝန်ခံပါသည်။",
+  "ကျွန်ုပ်၏အဖွဲ့သည် ၎င်းတို့အပေါ် သက်ရောက်မည့် ဆုံးဖြတ်ချက်များ မည်သို့ချမှတ်မည်ကို ကြိုတင်ခန့်မှန်းနိုင်ပါသည်။",
+  "မရေရာသော စီမံကိန်းများကို ရှင်းလင်းသော နောက်တစ်ဆင့်လုပ်ငန်းစဉ်များနှင့် မှတ်တိုင်များအဖြစ် ခွဲခြမ်းပေးပါသည်။",
+  "အဖွဲ့အား ရုတ်တရက် အံ့အားသင့်စရာများ (နောက်ဆုံးရက်၊ အပြောင်းအလဲ၊ အစည်းအဝေး) မဖြစ်စေရန် ရှောင်ကြဉ်ပါသည်။",
+  "လူတို့အား မိမိတို့အလုပ်ကို မည်သို့ပြီးမြောက်အောင်လုပ်မည်ဆိုသည့်အပေါ် စစ်မှန်သော ရွေးချယ်ခွင့်ပေးပါသည်။",
+  "ရလဒ်များကိုသာ လွှဲအပ်ပြီး နည်းလမ်းများကို မသတ်မှတ်ပါ — အသေးစိတ်ထိန်းချုပ်လိုစိတ်ကို တွန်းလှန်ပါသည်။",
+  "အဖွဲ့ဝင်များသည် မိမိတို့၏အချိန်ဇယားနှင့် အလုပ်လုပ်ပုံများကို ကိုယ်တိုင်ပုံဖော်နိုင်ပါသည်။",
+  "ကန့်သတ်ချက်တစ်ခု ချမှတ်ရသောအခါ ထိုကန့်သတ်ချက်အတွင်း ရွေးချယ်စရာများ ပေးပါသည်။",
+  "လူတို့သည် ကျွန်ုပ်ထံ အရင်မမေးဘဲ ဆုံးဖြတ်ချက်ချရန် စိတ်ချလုံခြုံမှုရှိကြပါသည်။",
+  "အဖွဲ့ဝင်များကို ရာထူးတာဝန်သာမက လူသားများအနေဖြင့်ပါ သိရှိနားလည်ရန် အချိန်ပေးပါသည်။",
+  "အဖွဲ့ဝင်အသစ်များကို ရည်ရွယ်ချက်ရှိရှိ ကြိုဆိုပြီး အဖွဲ့ထဲ ပေါင်းစည်းပေးပါသည်။",
+  "ဂိုဏ်းဂဏများနှင့် အတွင်းစည်း/အပြင်စည်း ခွဲခြားမှုများ မဖြစ်စေရန် တက်ကြွစွာ ကာကွယ်ပါသည်။",
+  "ကျွန်ုပ်၏အဖွဲ့သည် အောင်မြင်မှုများနှင့် အခက်အခဲများကို အချင်းချင်း ပွင့်လင်းစွာ မျှဝေကြပါသည်။",
+  "လူတို့သည် ကျွန်ုပ်နှင့် သဘောထားကွဲလွဲရန် စိတ်ပိုင်းဆိုင်ရာ လုံခြုံမှုခံစားရကြပါသည်။",
+  "ဆုံးဖြတ်ချက်များ၊ အထူးသဖြင့် လူကြိုက်နည်းသောဆုံးဖြတ်ချက်များ၏ နောက်ကွယ်အကြောင်းရင်းကို ရှင်းပြပါသည်။",
+  "အခွင့်အလမ်းများ (စီမံကိန်း၊ ထင်ရှားမှု၊ တိုးတက်မှု) ကို ပွင့်လင်းမြင်သာစွာ ခွဲဝေပေးပါသည်။",
+  "စွမ်းဆောင်ရည်မြင့်သူများအပါအဝင် လူတိုင်းအပေါ် တူညီသောစံနှုန်းများ ကျင့်သုံးပါသည်။",
+  "လူတို့သည် ၎င်းတို့အပေါ်သက်ရောက်သော ဆုံးဖြတ်ချက်များတွင် စစ်မှန်သောအသံတစ်သံ ရှိကြပါသည်။",
+  "မတရားမှုတစ်ခုခုဖြစ်ပွားသောအခါ အမြန်အသိအမှတ်ပြုပြီး ပြုပြင်ပါသည်။"
+];
+const I18N = {
+  en:{navAbout:"About SCARF",navAssess:"Self-Assessment",navResults:"Results",navScenario:"Scenario Diagnostic",navMyanmar:"🇲🇲 Myanmar Context",navResearch:"Research Mode",
+      assessTitle:"Leadership Environment Self-Assessment",
+      assessIntro:"Rate how true each statement is of the environment you create for your team. 25 statements, ~5 minutes. Answer honestly — this is for your own insight.",
+      seeResults:"See My SCARF Profile",reset:"Reset"},
+  mm:{navAbout:"SCARF အကြောင်း",navAssess:"မိမိကိုယ်ကို အကဲဖြတ်ခြင်း",navResults:"ရလဒ်များ",navScenario:"အခြေအနေ စစ်ဆေးခြင်း",navMyanmar:"🇲🇲 မြန်မာ့အခြေအနေ",navResearch:"သုတေသန",
+      assessTitle:"ခေါင်းဆောင်မှုပတ်ဝန်းကျင် မိမိကိုယ်ကို အကဲဖြတ်ခြင်း",
+      assessIntro:"သင့်အဖွဲ့အတွက် သင်ဖန်တီးပေးသော ပတ်ဝန်းကျင်နှင့် ဖော်ပြချက်တစ်ခုစီ မည်မျှကိုက်ညီသည်ကို အဆင့်သတ်မှတ်ပါ။ ဖော်ပြချက် ၂၅ ခု၊ ၅ မိနစ်ခန့်ကြာသည်။ ရိုးသားစွာဖြေဆိုပါ — ဤအကဲဖြတ်မှုသည် သင့်ကိုယ်ပိုင်ထိုးထွင်းသိမြင်မှုအတွက် ဖြစ်ပါသည်။",
+      seeResults:"ကျွန်ုပ်၏ SCARF ပရိုဖိုင်ကြည့်ရန်",reset:"ပြန်စမည်"}
+};
+let lang = 'en';
+function toggleLang(){
+  lang = lang==='en' ? 'mm' : 'en';
+  document.getElementById('langBtn').textContent = lang==='en' ? 'မြန်မာ' : 'English';
+  const t = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ if(t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
+  document.getElementById('assessTitle').textContent = t.assessTitle;
+  document.getElementById('assessIntro').textContent = t.assessIntro;
+  document.getElementById('seeResults').textContent = t.seeResults;
+  document.getElementById('resetBtn').textContent = t.reset;
+  buildQuestions(); updateProgress();
+}
 
 const COACHING = {
   Status:{
@@ -305,6 +432,39 @@ const SCENARIOS = {
       Relatedness:{level:"high", why:"Trust networks are severed; survivor guilt and fear fracture team cohesion; leadership becomes the out-group.", fix:["Create space to acknowledge loss — banning grief drives it underground.","Keep leaders visibly present; disappearing executives confirm out-group status.","Rebuild deliberately: new shared goals, honest forums, time."]},
       Fairness:{level:"high", why:"Selection criteria are scrutinized forensically. Perceived favoritism here causes permanent disengagement.", fix:["Use and publish principled selection criteria.","Ensure leadership shares visible sacrifice — exec bonuses during layoffs are fairness arson.","Provide generous, consistent treatment of those leaving; survivors are watching."]}
     }
+  },
+  mmBrain:{
+    name:"Myanmar: Brain drain & conscription-driven exodus",
+    desc:"Leading a team losing colleagues to emigration and conscription fear, with remaining staff absorbing the load.",
+    risks:{
+      Status:{level:"high", why:"Remaining staff absorb departed seniors' work without titles or recognition, while quietly wondering if staying marks them as 'those who couldn't leave.' Departures of respected colleagues also destabilize informal status hierarchies.", fix:["Formalize stepped-up responsibility quickly: acting titles, written expanded scopes, visible recognition of those carrying extra load.","Frame staying as a valued, deliberate contribution — never as the default of those without options.","Create growth paths inside the org so development doesn't require emigration."]},
+      Certainty:{level:"high", why:"Conscription-eligible staff live with chronic existential uncertainty; teams can't predict who will still be there next month; the organization's own future feels unclear.", fix:["Be explicit about what the organization can and cannot do to support staff (relocation, remote arrangements, documentation) within the law.","Build succession and handover plans openly — knowing 'if X leaves, here is the plan' lowers everyone's threat level.","Keep stable routines and rituals; predictable rhythm is a certainty anchor when the environment isn't."]},
+      Autonomy:{level:"medium", why:"People feel their life choices are dictated by forces far beyond their control; work that also removes control compounds the threat.", fix:["Maximize control wherever possible: schedules, location flexibility, how work gets done.","Give staff genuine voice in workforce planning and workload redistribution.","Never penalize personal contingency planning — acknowledging reality builds trust."]},
+      Relatedness:{level:"high", why:"Constant departures sever trust networks and trigger survivor grief; dispersal across borders thins daily connection; each goodbye reminds everyone of the next one.", fix:["Mark departures properly — farewells and gratitude, not silent disappearances.","Re-team deliberately after each departure; don't let holes in the network persist.","Keep alumni connected: departed colleagues can remain advisors, reviewers, and a diaspora bridge."]},
+      Fairness:{level:"high", why:"Who gets remote privileges, relocation support, or retention raises is scrutinized intensely — and pay gaps versus overseas peers are common knowledge.", fix:["Publish transparent criteria for any relocation/remote/retention support.","Acknowledge overseas pay realities honestly instead of pretending they don't exist.","Distribute upskilling opportunities equally — they are the most valued currency for people weighing their futures."]}
+    }
+  },
+  mmConn:{
+    name:"Myanmar: Internet & power disruptions",
+    desc:"Keeping a team functioning through unpredictable internet shutdowns and electricity outages.",
+    risks:{
+      Status:{level:"medium", why:"Missing meetings or deadlines due to outages gets misread as poor performance or low commitment — competence judgments contaminated by connectivity.", fix:["Make it policy: connectivity gaps are never performance issues. Judge output over presence.","Have offline members briefed and re-included, not quietly bypassed.","Recognize the extra effort of those working around outages (odd hours, travel to coverage)."]},
+      Certainty:{level:"high", why:"No one can predict whether tomorrow's work is possible; blackouts arrive unannounced and last indefinitely — planning collapses.", fix:["Agree offline protocols in advance: 'if offline more than X hours, do Y, reconnect via Z.'","Shift to asynchronous-first workflows so work survives interruption.","Maintain pre-agreed offline task lists so downtime stays productive and guilt-free."]},
+      Autonomy:{level:"medium", why:"Connectivity dictates the workday; surveillance-style check-ins to compensate make it worse.", fix:["Trust-based async work: define deliverables, let people schedule around power and network windows.","Provide enablers where possible: UPS, power banks, data stipends, coworking allowances.","Resist monitoring tools — they punish the connectivity-poor and signal distrust."]},
+      Relatedness:{level:"high", why:"During blackouts colleagues simply vanish; those still online worry, rumors fill the silence, and isolation compounds existing stress.", fix:["Set up SMS/phone check-in trees that work without internet.","Buddy systems: every member has someone responsible for re-establishing contact.","Run a brief re-sync ritual after outages — reconnect socially before diving into backlog."]},
+      Fairness:{level:"medium", why:"Connectivity is unequal — urban vs. rural, who gets the generator, Starlink, or office desk — and burdens of odd-hour syncs fall unevenly.", fix:["Allocate connectivity resources by need with transparent reasoning.","Rotate the burden of inconvenient meeting times instead of always taxing the same people.","Account for connectivity inequality in any output comparison."]}
+    }
+  },
+  mmEcon:{
+    name:"Myanmar: Economic instability (inflation, kyat, banking)",
+    desc:"Leading through high inflation, currency volatility, and banking/forex restrictions that erode pay and predictability.",
+    risks:{
+      Status:{level:"medium", why:"Real income erosion feels like silent demotion; inability to support family strikes at dignity and provider identity.", fix:["Review compensation against inflation openly and regularly, even when increases aren't possible — silence reads as indifference.","Invest in recognition that carries real weight: titles, development, public credit.","Be honest about what the organization can afford; respect survives honesty, not spin."]},
+      Certainty:{level:"high", why:"Will salary arrive on time? What will it buy? Will the bank release it? Financial unpredictability is a constant background threat.", fix:["Make pay dates and methods absolutely predictable — reliability of process compensates for what amounts can't do.","Communicate early about any adjustment, positive or negative.","Share scenario planning honestly: 'if X happens, we will do Y.'"]},
+      Autonomy:{level:"medium", why:"Financial pressure narrows life choices; rigid benefits and side-income bans remove the remaining levers people have.", fix:["Offer flexible benefits where possible: commodities, transport, meals, remittance support — let people choose what helps most.","Clarify (and where possible permit) side-income policies; pretending people don't need them helps no one.","Give flexibility in hours that lets people manage banking queues and family logistics."]},
+      Relatedness:{level:"medium", why:"Financial stress strains the team climate; resentment over perceived pay differences corrodes cohesion quietly.", fix:["Normalize acknowledging hardship — a team that can say 'this is hard' stays connected.","Enable mutual aid (emergency funds, pooled support) without stigma.","Leaders should model openness about constraints rather than performing unaffected calm."]},
+      Fairness:{level:"high", why:"Pay adjustments, who gets USD-linked compensation, and who gets allowances are watched with forensic attention in a high-inflation environment.", fix:["Publish the principles behind any compensation adjustments before applying them.","Apply adjustments uniformly — quiet exceptions for favorites are discovered fast and never forgotten.","Create a safe (ideally anonymous) channel for compensation concerns, mindful that anade suppresses direct complaint."]}
+    }
   }
 };
 
@@ -325,13 +485,17 @@ document.querySelectorAll('nav button').forEach(b=>{
 // ---------- assessment ----------
 function buildQuestions(){
   const wrap = document.getElementById('questions');
-  wrap.innerHTML = QUESTIONS.map((q,i)=>`
+  const lk = lang==='mm' ? LIKERT_MM : LIKERT;
+  wrap.innerHTML = QUESTIONS.map((q,i)=>{
+    const txt = lang==='mm' ? QUESTIONS_MM[i] : q.t;
+    const dom = lang==='mm' ? DOMAIN_MM[q.d] : q.d;
+    return `
     <div class="q">
-      <p><span class="pill">${DOMAIN_META[q.d].icon} ${q.d}</span><br>${i+1}. ${q.t}</p>
+      <p><span class="pill">${DOMAIN_META[q.d].icon} ${dom}</span><br>${i+1}. ${txt}</p>
       <div class="likert" data-q="${i}">
-        ${LIKERT.map((l,v)=>`<label data-v="${v+1}"><input type="radio" name="q${i}" value="${v+1}"><span>${l}</span></label>`).join('')}
+        ${lk.map((l,v)=>`<label data-v="${v+1}" class="${answers[i]===v+1?'sel':''}"><input type="radio" name="q${i}" value="${v+1}"><span>${l}</span></label>`).join('')}
       </div>
-    </div>`).join('');
+    </div>`;}).join('');
   wrap.querySelectorAll('.likert label').forEach(lab=>{
     lab.addEventListener('click',()=>{
       const qi = +lab.parentElement.dataset.q;
@@ -346,6 +510,7 @@ function updateProgress(){
   const done = answers.filter(a=>a!==null).length;
   document.getElementById('progBar').style.width = (done/QUESTIONS.length*100)+'%';
   document.getElementById('seeResults').disabled = done < QUESTIONS.length;
+  updateResearchUI();
 }
 function resetAssessment(){
   answers = new Array(QUESTIONS.length).fill(null);
@@ -468,7 +633,57 @@ function copySummary(){
   navigator.clipboard.writeText(txt).then(()=>alert("Summary copied to clipboard"));
 }
 
+// ---------- research mode ----------
+const CSV_HEADER = ["pid","timestamp","language","sector","role_level","age_range","gender","location","experience_years",
+  ...QUESTIONS.map((_,i)=>"q"+(i+1)),"status","certainty","autonomy","relatedness","fairness"];
+function genPid(){ return 'P-'+Date.now().toString(36).slice(-5).toUpperCase()+Math.floor(Math.random()*90+10); }
+function updateResearchUI(){
+  const done = answers.every(a=>a!==null);
+  const st = document.getElementById('researchStatus');
+  if(!st) return;
+  st.innerHTML = done
+    ? '<b style="color:var(--reward)">✓ Assessment complete.</b> Fill in the participant details above (if not done), then export the record below and send the file to the researcher.'
+    : 'Assessment status: <b style="color:var(--warn)">not completed yet</b> — the participant should complete the Self-Assessment, then return here to export.';
+  ['expJson','expCsv','expCopy'].forEach(id=>{ const b=document.getElementById(id); if(b) b.disabled=!done; });
+}
+function researchRecord(){
+  const s = domainScores();
+  const g = id => (document.getElementById(id)||{}).value || '';
+  return {
+    pid: g('pid') || genPid(),
+    timestamp: new Date().toISOString(),
+    language: lang,
+    sector: g('pSector'), role_level: g('pRole'), age_range: g('pAge'),
+    gender: g('pGender') || 'undisclosed', location: g('pLoc'), experience_years: g('pExp'),
+    answers: answers.slice(),
+    scores: s
+  };
+}
+function recordToCsv(r){
+  const row = [r.pid,r.timestamp,r.language,r.sector,r.role_level,r.age_range,r.gender,r.location,r.experience_years,
+    ...r.answers, r.scores.Status,r.scores.Certainty,r.scores.Autonomy,r.scores.Relatedness,r.scores.Fairness];
+  const q = v => '"'+String(v).replace(/"/g,'""')+'"';
+  return CSV_HEADER.map(q).join(',')+'\n'+row.map(q).join(',')+'\n';
+}
+function exportResearch(mode){
+  if(!answers.every(a=>a!==null)){ alert('Please complete the assessment first.'); return; }
+  const r = researchRecord();
+  if(mode==='copy'){
+    navigator.clipboard.writeText(recordToCsv(r)).then(()=>alert('CSV row copied — paste it into your dataset.'));
+    return;
+  }
+  const isCsv = mode==='csv';
+  const blob = new Blob([isCsv ? recordToCsv(r) : JSON.stringify(r,null,2)],
+    {type: isCsv ? 'text/csv' : 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'scarf_'+r.pid+(isCsv?'.csv':'.json');
+  a.click();
+}
+
 buildQuestions();
+const pidEl = document.getElementById('pid'); if(pidEl) pidEl.value = genPid();
+updateResearchUI();
 </script>
 </body>
 </html>
