@@ -12,13 +12,13 @@ A neuroleadership web app built on **David Rock's SCARF model** (Status, Certain
 
 ## 🇲🇲 Myanmar Module
 
-**Myanmar Context tab** — how SCARF reads through Myanmar culture (anade/အားနာမှု, face and hierarchy, deference vs. autonomy, collectivism) plus the current pressures shaping workplaces: conscription-driven brain drain, internet and power disruptions, and economic instability.
+**Myanmar Context tab** — how SCARF reads through Myanmar culture (anade/အားနာမှု, face and hierarchy, deference vs. autonomy, collectivism), the current pressures shaping workplaces (conscription-driven brain drain, internet and power disruptions, economic instability), and an in-depth education sector analysis: the CDM rupture, fragmented provision, credential uncertainty, online education through blackouts, safety and displacement, and the funding collapse — with SCARF-domain implications for education leaders.
 
-**Myanmar scenarios** — three dedicated scenarios in the diagnostic: *Brain drain & conscription-driven exodus*, *Internet & power disruptions*, and *Economic instability (inflation, kyat, banking)* — each with SCARF risk ratings and mitigations grounded in 2024–2026 conditions.
+**Myanmar scenarios** — six dedicated scenarios in the diagnostic. General: *Brain drain & conscription-driven exodus*, *Internet & power disruptions*, *Economic instability (inflation, kyat, banking)*. Education sector: *Faculty & teacher attrition in a fractured system*, *Delivering teaching through blackouts & online platforms*, *Curriculum change & credential uncertainty*. Each carries SCARF risk ratings and mitigations grounded in 2024–2026 conditions.
 
-**Burmese bilingual assessment** — toggle the entire assessment flow (all 25 items, scale, domains, navigation) between English and မြန်မာ.
+**Research Mode** — for dissertation/survey data collection: anonymous participant ID, demographics (sector, role, age, gender, location, experience), consent notice, and per-participant export as JSON or CSV. All CSVs share one header row so participant files concatenate into a single dataset. No backend — data never leaves the participant's device until they share the file.
 
-**Research Mode** — for dissertation/survey data collection: anonymous participant ID, demographics (sector, role, age, gender, location, experience), bilingual consent notice, and per-participant export as JSON or CSV. All CSVs share one header row so participant files concatenate into a single dataset. No backend — data never leaves the participant's device until they share the file.
+*Note: the interface is English-only for now; a Burmese version is planned.*
 
 ### Myanmar context sources
 
@@ -28,6 +28,10 @@ A neuroleadership web app built on **David Rock's SCARF model** (Status, Certain
 - [World Bank — High-Skilled Migration from Myanmar](https://openknowledge.worldbank.org/server/api/core/bitstreams/d29e8804-a320-4759-a678-cd4615a34bf0/content)
 - [EngageMedia — Myanmar Digital Coup Quarterly](https://www.engagemedia.org/2026/myanmar-digital-coup-quarterly-november-2025-january-2026/) (internet shutdowns)
 - [Fulcrum — Myanmar's forex shortages](https://fulcrum.sg/myanmars-foreign-exchange-shortages-have-eased-but-challenges-remain/)
+- [Geneva Global Hub for Education in Emergencies — Myanmar's education crisis](https://eiehub.org/country-briefs/country-brief-myanmars-education-crisis) (CDM dismissals, school attacks, funding)
+- [Myanmar Education Cluster Strategy 2026–2027](https://www.themimu.info/sites/themimu.info/files/documents/Core_Doc_Education_Cluster_Strategy_2026-2027.pdf)
+- [Eurasia Review — Education in Uncertainty: Innovation Amid Myanmar's Conflict](https://www.eurasiareview.com/26092025-education-in-uncertainty-innovation-amid-myanmars-conflict-analysis/) (interim universities, online platforms)
+- [Teaching in Higher Education — The role of the higher education educator in times of conflict in Myanmar](https://www.tandfonline.com/doi/full/10.1080/13562517.2025.2512334)
 
 ## Usage
 
